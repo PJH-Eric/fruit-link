@@ -802,3 +802,13 @@ body.reduce-motion .tile.block::before{animation:none;opacity:1}
   #opt-theme{grid-template-columns:repeat(4,minmax(0,1fr))}
   #opt-theme .themecard[data-v="mixed"]{grid-column:auto}
 }
+
+/* 手機橫放（寬 860 以下）：側欄已收成抽屜，提示與洗牌改放盤面右側直排，不然兩邊都看不到 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:860px){
+  .stage-actions:not([hidden]){display:flex;position:absolute;z-index:9;right:calc(8px + var(--safe-r));bottom:calc(10px + var(--safe-b));
+    flex-direction:column;gap:10px;width:100px;padding:0}
+  .stage-actions .btn3d{flex:0 0 auto;width:100%;max-width:none;min-height:52px;font-size:.86rem;padding-left:6px;padding-right:6px}
+  .stage:has(.stage-actions:not([hidden])) .board-wrap{margin-right:108px}
+  /* 單機只有自己，排行和上方分數重複，收起來才不會壓到左上角的水果 */
+  .stage:has(.stage-actions:not([hidden])) .livebar{display:none}
+}
