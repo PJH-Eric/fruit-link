@@ -690,6 +690,7 @@
     if (ev.k === 'miss') {
       if (ev.by === myId) {
         R.shake(ev.a); R.shake(ev.b);
+        if (G.snap) R.markBlock(G.snap.grid, ev.a, ev.b);
         Sound.play('miss');
         Sound.vibrate([8, 40, 8]);
         toast(T(isStackBoard() ? 'play.missStack' : 'play.missFlat'));

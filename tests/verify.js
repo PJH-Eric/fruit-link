@@ -1260,6 +1260,16 @@ test('房間開麻將主題時，房主與觀戰者拿到的是同一副疊牌',
   assert.deepStrictEqual(a.match.grid, b.match.grid);
 });
 
+group('單機設定頁版面（UX 優化）');
+test('設定頁開始鍵固定在底列，主題在窄螢幕為兩欄', () => {
+  const fs2 = require('fs');
+  const html = fs2.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const css = fs2.readFileSync(path.join(__dirname, '..', 'public', 'css', 'style.css'), 'utf8');
+  assert.ok(/class="panel-foot setup-dock"[\s\S]*id="b-solo-start"/.test(html));
+  assert.ok(css.includes('#s-solo .setup-dock'));
+  assert.ok(/#opt-theme\{grid-template-columns:repeat\(2,/.test(css));
+});
+
 /* ------------------------------------------------------------ 收尾 */
 
 console.log('\n────────────────────────────');

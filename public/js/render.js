@@ -212,7 +212,7 @@
       var prev = lastGrid ? (lastGrid[idx] || 0) : -1;
       if (kind === prev) continue;
       var btn = tiles[idx];
-      btn.classList.remove('sel', 'hint', 'gone', 'shake');
+      btn.classList.remove('sel', 'hint', 'gone', 'shake', 'block');
       if (!kind) {
         btn.innerHTML = '';
         btn.hidden = true;
@@ -269,6 +269,34 @@
     void b.offsetWidth;                       // 強制重排，動畫才會重播
     b.classList.add('shake');
     setTimeout(function () { b.classList.remove('shake'); }, 300);
+  }
+  /** 連錯時短暫標出擋住路徑的磚塊：從兩端各朝對方的列／行方向走，遇到的第一個非空格就是阻擋處 */
+  function blockers(grid, a, b) {
+    if (!grid || !W || stackPos) return [];
+    var out = [], ax0 = a % W, ay0 = Math.floor(a / W), bx0 = b % W, by0 = Math.floor(b / W);
+    function walk(from, fx, fy, dx, dy) {
+      var x = fx + dx, y = fy + dy;
+      while (x >= 0 && x < W && y >= 0 && y < H) {
+        var k = y * W + x;
+        if (k !== a && k !== b && grid[k]) { if (out.indexOf(k) < 0) out.push(k); return; }
+        if (k === a || k === b) return;
+        x += dx; y += dy;
+      }
+    }
+    var sx = Math.sign(bx0 - ax0), sy = Math.sign(by0 - ay0);
+    if (sx) { walk(a, ax0, ay0, sx, 0); walk(b, bx0, by0, -sx, 0); }
+    if (sy) { walk(a, ax0, ay0, 0, sy); walk(b, bx0, by0, 0, -sy); }
+    return out;
+  }
+  function markBlock(grid, a, b, ms) {
+    blockers(grid, a, b).forEach(function (i) {
+      var t = tiles[i];
+      if (!t) return;
+      t.classList.remove('block');
+      void t.offsetWidth;
+      t.classList.add('block');
+      setTimeout(function () { t.classList.remove('block'); }, ms || 900);
+    });
   }
   function focusTile(i) { if (tiles[i] && !tiles[i].hidden) tiles[i].focus(); }
   function tileAt(i) { return tiles[i] || null; }
@@ -465,7 +493,7 @@
     mount: mount, clear: clear, sync: sync, dims: dims, tileAt: tileAt, focusTile: focusTile,
     isLocked: isLocked, stackStep: stackStep,
     setSelected: setSelected, clearSelected: clearSelected,
-    relabel: relabel, markHint: markHint, clearHints: clearHints, shake: shake,
+    relabel: relabel, markHint: markHint, clearHints: clearHints, shake: shake, markBlock: markBlock,
     drawLink: drawLink, drawStackLink: drawStackLink, popPair: popPair,
     flyScore: flyScore, shout: shout,
     rank: rank, seats: seats, results: results, chat: chat,
