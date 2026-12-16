@@ -594,7 +594,7 @@ body.kids-board .tile:not(.mahjong) .tile-art{transform:translateY(-20%) scale(.
   .stage{padding-left:calc(8px + var(--safe-l))}
   .hud{padding-left:0}
   /* 抽屜收起來的時候，提示與洗牌改放在盤面下方，單手就按得到 */
-  .stage-actions{display:flex}
+  .stage-actions{display:flex;padding-left:48px}
   .side-actions{display:none}
   /* 盤面上方的留白拿來放即時排行（pointer-events:none，不會擋到點擊） */
   .livebar{display:flex;position:absolute;z-index:8;pointer-events:none;
@@ -704,6 +704,17 @@ body.reduce-motion .tile.gone{opacity:0}
 @media (max-width: 600px) {
   .hud { padding-right: 116px; flex-wrap: wrap; height: auto; min-height: 58px; }
   .hud > * { flex-shrink: 0; }
+}
+/* 小手機：間距再收一點，時間與分數才能和返回鈕同排，分數不會掉到第二行 */
+@media (max-width: 420px) {
+  .hud { gap: 4px; flex-wrap: nowrap; }
+  .hud-score { white-space: nowrap; }
+  .hud > .hud-stage { flex-shrink: 1; }
+}
+@media (max-width: 340px) {
+  .hud { padding-right: 112px; }
+  .hud-time, .hud-score { padding-left: 6px; padding-right: 6px; }
+  .stage-actions .btn3d { padding-left: 8px; padding-right: 8px; font-size: .86rem; white-space: nowrap; }
 }
 
 /* ---------- 大廳聊天室：套用水果連連看配色 ---------- */

@@ -88,6 +88,10 @@
     $('side-actions').hidden = !visible;
     $('stage-actions').hidden = !visible;
     $('b-restart').hidden = !visible;
+    /* 單機沒有聊天室：入口一起收起來，免得手指落在提示鍵旁邊時誤開空抽屜 */
+    $('b-open-chat').hidden = visible;
+    $('tab-chat').hidden = visible;
+    if (visible && G.pane === 'chat') setPane('sum');
     return visible;
   }
 

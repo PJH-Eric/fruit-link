@@ -1282,6 +1282,17 @@ test('render.js 以 setTranspose 對調畫面座標，app.js 在直向時呼叫�
   assert.ok(!/transpos/i.test(rules));
 });
 
+group('單機局內誤觸防護');
+test('單機收起聊天入口，戰況鈕不與提示／洗牌同列，小手機 HUD 不換行', () => {
+  const fs4 = require('fs');
+  const base = path.join(__dirname, '..', 'public');
+  const app = fs4.readFileSync(path.join(base, 'js', 'app.js'), 'utf8');
+  const css = fs4.readFileSync(path.join(base, 'css', 'style.css'), 'utf8');
+  assert.ok(/\$\('b-open-chat'\)\.hidden = visible/.test(app) && /\$\('tab-chat'\)\.hidden = visible/.test(app));
+  assert.ok(/\.stage-actions\{display:flex;padding-left:48px\}/.test(css));
+  assert.ok(/max-width: 420px\) \{\s*\.hud \{ gap: 4px; flex-wrap: nowrap; \}/.test(css));
+});
+
 /* ------------------------------------------------------------ 收尾 */
 
 console.log('\n────────────────────────────');
