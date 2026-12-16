@@ -426,6 +426,16 @@
     G.mountKey = key;
     G.sel = null;
     R.mount({ board: $('board'), line: $('linkline'), fx: $('fx') }, G.snap, onPick);
+    fitBoardOrientation();
+  }
+
+  /* 直向（窄而高）時，橫長的盤面轉成直長排列，格子才放得大；只改視覺排列，
+     配對規則與盤面資料不變。局中轉向只重排格子，不重建、不洗牌。 */
+  function fitBoardOrientation() {
+    var d = R.dims();
+    if (d.mode !== 'flat' || !d.cols) return;
+    var portrait = w.innerHeight > w.innerWidth * 1.05;
+    R.setTranspose(portrait && d.cols > d.rows);
   }
 
   function myPlayer() {
@@ -910,6 +920,7 @@
       if (j >= 0) R.focusTile(j);
       return;
     }
+    if (d.transposed) dir = [dir[1], dir[0]];   // 畫面上的上下左右對應到轉置前的欄列
     var x = cur % d.W, y = Math.floor(cur / d.W);
     for (var step = 0; step < Math.max(d.W, d.H); step++) {
       x += dir[0]; y += dir[1];
@@ -1493,10 +1504,10 @@
     var repaint = null;
     w.addEventListener('resize', function () {
       clearTimeout(repaint);
-      repaint = setTimeout(function () { UI.repaintAll(document); }, 120);
+      repaint = setTimeout(function () { fitBoardOrientation(); UI.repaintAll(document); }, 120);
     });
     w.addEventListener('orientationchange', function () {
-      setTimeout(function () { UI.repaintAll(document); }, 260);
+      setTimeout(function () { fitBoardOrientation(); UI.repaintAll(document); }, 260);
     });
   }
 

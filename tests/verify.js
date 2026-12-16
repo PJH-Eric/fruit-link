@@ -1270,6 +1270,18 @@ test('設定頁開始鍵固定在底列，主題在窄螢幕為兩欄', () => {
   assert.ok(/#opt-theme\{grid-template-columns:repeat\(2,/.test(css));
 });
 
+group('局內直向轉置（只改視覺排列）');
+test('render.js 以 setTranspose 對調畫面座標，app.js 在直向時呼叫，規則檔不受影響', () => {
+  const fs3 = require('fs');
+  const dir = path.join(__dirname, '..', 'public', 'js');
+  const render = fs3.readFileSync(path.join(dir, 'render.js'), 'utf8');
+  const app = fs3.readFileSync(path.join(dir, 'app.js'), 'utf8');
+  const rules = fs3.readFileSync(path.join(dir, 'rules.js'), 'utf8');
+  assert.ok(render.includes('function setTranspose') && render.includes('function place('));
+  assert.ok(app.includes('fitBoardOrientation') && app.includes('R.setTranspose'));
+  assert.ok(!/transpos/i.test(rules));
+});
+
 /* ------------------------------------------------------------ 收尾 */
 
 console.log('\n────────────────────────────');

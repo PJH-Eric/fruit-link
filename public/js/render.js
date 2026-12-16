@@ -34,10 +34,39 @@
      所以內圈第 x 欄的中心剛好落在 x，兩側外圈則是 0.25 與 cols+0.75。 */
   function ax(x) { return x === 0 ? 0.25 : (x === W - 1 ? cols + 0.75 : x); }
   function ay(y) { return y === 0 ? 0.25 : (y === H - 1 ? rows + 0.75 : y); }
-  function cx(i) { return ax(i % W); }
-  function cy(i) { return ay(Math.floor(i / W)); }
-  function vbW() { return stackPos ? W + 1 : cols + 1; }
-  function vbH() { return stackPos ? H + 1 : rows + 1; }
+  /* 直向轉置（只改視覺排列）：邏輯座標 (x,y) 不變，畫面上 x 與 y 對調，
+     所以配對規則、題目、路徑判定都不受影響；轉置只對平面模式有效。 */
+  var tp = false;
+  function lx(i) { return ax(i % W); }
+  function ly(i) { return ay(Math.floor(i / W)); }
+  function cx(i) { return tp ? ly(i) : lx(i); }
+  function cy(i) { return tp ? lx(i) : ly(i); }
+  function vbW() { return stackPos ? W + 1 : (tp ? rows : cols) + 1; }
+  function vbH() { return stackPos ? H + 1 : (tp ? cols : rows) + 1; }
+  function place(cell, i) {
+    var x = i % W, y = Math.floor(i / W);
+    cell.style.gridColumn = String((tp ? y : x) + 1);
+    cell.style.gridRow = String((tp ? x : y) + 1);
+  }
+  function applyDims() {
+    if (!boardEl) return;
+    boardEl.style.setProperty('--cols', stackPos ? W : (tp ? rows : cols));
+    boardEl.style.setProperty('--rows', stackPos ? H : (tp ? cols : rows));
+    boardEl.classList.toggle('transposed', tp && !stackPos);
+    if (lineEl) lineEl.setAttribute('viewBox', '0 0 ' + vbW() + ' ' + vbH());
+  }
+  /** 切換直向轉置；不重建盤面、不動 grid，只重排格子位置 */
+  function setTranspose(on) {
+    on = !!on && !stackPos && cols > 0;
+    if (on === tp) return tp;
+    tp = on;
+    if (boardEl && !stackPos) {
+      var cells = boardEl.querySelectorAll('.cell');
+      for (var k = 0; k < cells.length; k++) place(cells[k], Number(cells[k].dataset.i));
+      applyDims();
+    }
+    return tp;
+  }
 
   /* ---------------------------------------------------------- 盤面 */
 
@@ -53,9 +82,8 @@
     palette = (snap.palette || []).slice();
     boardEl.classList.toggle('stacked', !!stackPos);
     /* 疊疊樂的網格單位是半格（牌本身佔 2×2 格），所以直接拿 W／H 當格數 */
-    boardEl.style.setProperty('--cols', stackPos ? W : cols);
-    boardEl.style.setProperty('--rows', stackPos ? H : rows);
-    lineEl.setAttribute('viewBox', '0 0 ' + vbW() + ' ' + vbH());
+    if (stackPos) tp = false;
+    applyDims();
     lineEl.setAttribute('preserveAspectRatio', 'none');
     lineEl.innerHTML = '';
     fxEl.innerHTML = '';
@@ -90,7 +118,7 @@
     if (fxEl) fxEl.innerHTML = '';
     if (boardEl) {
       boardEl.innerHTML = '';
-      boardEl.classList.remove('stacked');
+      boardEl.classList.remove('stacked', 'transposed');
       boardEl.style.removeProperty('--cols');
       boardEl.style.removeProperty('--rows');
       if (lineEl) boardEl.appendChild(lineEl);
@@ -99,6 +127,7 @@
     tiles = {};
     lastGrid = null;
     stackPos = null;
+    tp = false;
     W = H = cols = rows = 0;
   }
 
@@ -125,6 +154,7 @@
         var pad = (x === 0 || y === 0 || x === W - 1 || y === H - 1);
         var cell = el('div', 'cell' + (pad ? ' pad' : ''));
         cell.dataset.i = i;
+        place(cell, i);
         if (!pad) cell.appendChild(makeTile(i, onPick));
         frag.appendChild(cell);
       }
@@ -302,7 +332,7 @@
   function tileAt(i) { return tiles[i] || null; }
   function dims() {
     return { W: W, H: H, cols: cols, rows: rows, theme: theme, palette: palette.slice(),
-      mode: stackPos ? 'stack' : 'flat' };
+      mode: stackPos ? 'stack' : 'flat', transposed: tp };
   }
 
   /* ---------------------------------------------------------- 連線動畫 */
@@ -490,7 +520,7 @@
   }
 
   w.Render = {
-    mount: mount, clear: clear, sync: sync, dims: dims, tileAt: tileAt, focusTile: focusTile,
+    mount: mount, clear: clear, setTranspose: setTranspose, sync: sync, dims: dims, tileAt: tileAt, focusTile: focusTile,
     isLocked: isLocked, stackStep: stackStep,
     setSelected: setSelected, clearSelected: clearSelected,
     relabel: relabel, markHint: markHint, clearHints: clearHints, shake: shake, markBlock: markBlock,
