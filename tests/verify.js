@@ -1293,6 +1293,22 @@ test('單機收起聊天入口，戰況鈕不與提示／洗牌同列，小手�
   assert.ok(/max-width: 420px\) \{\s*\.hud \{ gap: 4px; flex-wrap: nowrap; \}/.test(css));
 });
 
+group('大廳與等待室版面（小螢幕）');
+test('大廳標題列固定、房號輸入與加入鍵同列、等待室規則收進 details、聊天預設收合', () => {
+  const fs5 = require('fs');
+  const base = path.join(__dirname, '..', 'public');
+  const html = fs5.readFileSync(path.join(base, 'index.html'), 'utf8');
+  const css = fs5.readFileSync(path.join(base, 'css', 'style.css'), 'utf8');
+  const app = fs5.readFileSync(path.join(base, 'js', 'app.js'), 'utf8');
+  const chat = fs5.readFileSync(path.join(base, 'js', 'lobby-chat.js'), 'utf8');
+  assert.ok(/#s-lobby > \.panel > \.panel-head\{position:sticky;top:0/.test(css) && /#s-lobby\{scroll-padding-top:/.test(css));
+  assert.ok(/<div class="join-row">\s*<input[^>]*id="join-code"[\s\S]*?id="b-join"/.test(html));
+  assert.ok(/<details class="ov-fold" id="wait-rules">[\s\S]*?id="ov-wait-note"[\s\S]*?<\/details>/.test(html));
+  assert.ok(/id="ov-wait-sum"/.test(html) && /id="ov-wait-blocked"/.test(html));
+  assert.ok(/'wait\.sum'/.test(app) && !/wait-rules'\)\.open/.test(app));
+  assert.ok(/openWide: store\(K\('open'\)\) === '1'/.test(chat));
+});
+
 /* ------------------------------------------------------------ 收尾 */
 
 console.log('\n────────────────────────────');

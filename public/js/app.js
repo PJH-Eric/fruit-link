@@ -1288,7 +1288,12 @@
       var L = Rules.levelOf(v.level);
       $('ov-wait-note').innerHTML = T('wait.note', {
         theme: TH.emoji + ' ' + thLabel(TH), n: TH.list.length, level: lvLabel(L), cols: L.cols, rows: L.rows, sec: L.sec, seats: v.seats
-      }) + (v.you.startBlockedBy ? T('wait.blocked', { why: R.esc(SRV(v.you.startBlockedBy)) }) : '');
+      });
+      /* 一行摘要與「還不能開始」原因放在捲動區外，永遠看得到；完整規則收進預設收合的 details（重繪不動它的開合） */
+      $('ov-wait-sum').textContent = T('wait.sum', { level: lvShort(L), cols: L.cols, rows: L.rows, sec: L.sec });
+      var blk = $('ov-wait-blocked');
+      blk.hidden = !v.you.startBlockedBy;
+      blk.innerHTML = v.you.startBlockedBy ? T('wait.blocked', { why: R.esc(SRV(v.you.startBlockedBy)) }) : '';
 
       var btns = $('ov-wait-btns');
       btns.innerHTML = '';

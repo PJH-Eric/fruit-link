@@ -339,7 +339,9 @@
   add('wait.note',
     '圖案：<b>{theme}</b>（{n} 種，每局隨機抽）<br>關卡：<b>{level}</b>　{cols} × {rows}　{sec} 秒<br>最多 {seats} 人共用同一張盤面，同一對水果誰先連到就是誰的分。',
     'Tiles: <b>{theme}</b> ({n} designs, random each round)<br>Level: <b>{level}</b>　{cols} × {rows}　{sec}s<br>Up to {seats} players share one board; whoever matches a pair first scores it.');
-  add('wait.blocked', '<br>還不能開始：{why}', '<br>Can’t start yet: {why}');
+  add('wait.blocked', '還不能開始：{why}', 'Can’t start yet: {why}');
+  add('wait.sum', '{level} · {cols}×{rows} · {sec} 秒', '{level} · {cols}×{rows} · {sec}s');
+  add('wait.rules', '規則詳情', 'Rules');
   add('wait.cancelReady', '取消準備', 'Not Ready');
   add('wait.ready', '我準備好了 ✔', 'I’m Ready ✔');
   add('wait.sit', '我要下場 🎮', 'Play 🎮');
@@ -943,7 +945,9 @@
     "wait.themeAria": "图案主题",
     "wait.levelCard": "{cols}×{rows}　{sec} 秒",
     "wait.note": "图案：<b>{theme}</b>（{n} 种，每局随机抽）<br>关卡：<b>{level}</b>　{cols} × {rows}　{sec} 秒<br>最多 {seats} 人共用同一张盘面，同一对水果谁先连到就是谁的分。",
-    "wait.blocked": "<br>还不能开始：{why}",
+    "wait.blocked": "还不能开始：{why}",
+    "wait.sum": "{level} · {cols}×{rows} · {sec} 秒",
+    "wait.rules": "规则详情",
     "wait.cancelReady": "取消准备",
     "wait.ready": "我准备好了 ✔",
     "wait.sit": "我要下场 🎮",

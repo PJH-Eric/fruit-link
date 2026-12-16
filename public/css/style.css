@@ -511,11 +511,14 @@ body.kids-board .tile:not(.mahjong) .tile-art{transform:translateY(-20%) scale(.
 .ov-fold>summary::after{content:'▾';margin-left:auto;transition:transform .15s}
 .ov-fold[open]>summary::after{transform:rotate(180deg)}
 .ov-fold .ov-block:first-of-type{border-top:0;margin-top:0}
+.ov-fold .ovnote{text-align:left;margin-top:4px}
+.ov-sum{flex:none;margin:8px 0 0;text-align:center;font-weight:800;font-size:.95rem;overflow-wrap:anywhere}
+.ov-blocked{flex:none;margin:4px 0 0;text-align:center;font-size:.84rem;line-height:1.5;color:var(--ink-soft);overflow-wrap:anywhere}
 .ov-ready{flex:none;margin:8px 0 0;text-align:center;font-weight:800;font-size:.9rem}
 #ov-wait .ovbtns{flex:none;margin-top:8px}
 #ov-wait .ovbtns .btn3d{flex:1 1 96px}
 @media (max-width:520px){#ov-wait.overlay{padding-left:56px}}
-@media (max-height:460px){#ov-wait .ovcard{padding:8px 12px}#ov-wait .ovcard h3{font-size:1rem;margin-bottom:4px}#ov-wait .ovbtns{flex-wrap:nowrap;gap:6px}#ov-wait .ovbtns .btn3d{flex:1 1 0;padding:6px 4px;font-size:.8rem;min-width:0}.ov-ready{margin-top:4px}}
+@media (max-height:460px){#ov-wait .ovcard{padding:8px 12px}#ov-wait .ovcard h3{font-size:1rem;margin-bottom:4px}#ov-wait .ovbtns{flex-wrap:nowrap;gap:6px}#ov-wait .ovbtns .btn3d{flex:1 1 0;padding:6px 4px;font-size:.8rem;min-width:0}.ov-ready,.ov-sum{margin-top:4px}}
 .seatrow{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:14px;
   background:#fff;padding:7px 10px;font-size:.9rem;border-left-width:8px;border-left-color:var(--who,var(--grape-d))}
 .seatrow .nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -830,3 +833,14 @@ body.reduce-motion .tile.block::before{animation:none;opacity:1}
 /* 大廳聊天鈕放獨立底列：捲動區讓出底部，浮鈕不再壓到建立／加入鍵；矮螢幕（橫向）改讓出左側 */
 #s-lobby{bottom:calc(var(--lc-bubble,56px) + 24px)}
 @media (max-height:500px){#s-lobby{bottom:0;left:calc(var(--lc-bubble,56px) + 24px)}}
+
+/* 大廳標題列固定在捲動區上緣（不透明），內容捲上去不會被右上角語言與設定鈕半蓋住；房號輸入與加入鍵同一列 */
+#s-lobby{scroll-padding-top:72px}
+#s-lobby > .panel{padding-top:0}
+#s-lobby > .panel > .panel-head{position:sticky;top:0;z-index:6;margin:0 -18px 8px;padding:6px 124px 8px 18px;background:rgb(251,244,243);min-height:60px}
+@media (max-width:400px){#s-lobby > .panel > .panel-head{margin:0 -12px 8px;padding:6px 118px 8px 12px;gap:8px}#s-lobby .panel-head h2{font-size:1.15rem;letter-spacing:0}}
+#s-lobby .panel-head .spacer{display:none}
+.join-row{display:flex;gap:8px;align-items:stretch}
+.join-row .field.code{flex:1 1 0;min-width:0;width:auto;min-height:44px;letter-spacing:.25em;padding-left:8px;padding-right:8px}
+.lobby-box .join-row .btn3d{flex:0 0 auto;width:auto;margin-top:0;min-height:44px;white-space:nowrap}
+@media (max-width:380px) and (max-height:700px){#ov-wait .ovcard{padding:12px 10px}#ov-wait .ovcard h3{font-size:1.05rem;margin-bottom:6px}#ov-wait .ovbtns .btn3d{flex:1 1 76px;padding-left:6px;padding-right:6px;font-size:.88rem}}
