@@ -329,6 +329,8 @@
   /* ---------- 等待與結算 ---------- */
   add('wait.title', '準備開始', 'Get Ready');
   add('wait.titleRoom', '{name}（房號 {code}）', '{name} (code {code})');
+  add('wait.settings', '關卡與主題', 'Level & theme');
+  add('wait.readyCount', '已準備 {r}／{n} 人', 'Ready {r}/{n}');
   add('wait.level', '關卡（房主設定）', 'Level (host sets)');
   add('wait.levelAria', '關卡', 'Level');
   add('wait.theme', '圖案主題（房主設定）', 'Tile theme (host sets)');
@@ -933,6 +935,8 @@
     "play.combo10": "10 连击！！",
     "wait.title": "准备开始",
     "wait.titleRoom": "{name}（房号 {code}）",
+    "wait.settings": "关卡与主题",
+    "wait.readyCount": "已准备 {r}／{n} 人",
     "wait.level": "关卡（房主设定）",
     "wait.levelAria": "关卡",
     "wait.theme": "图案主题（房主设定）",

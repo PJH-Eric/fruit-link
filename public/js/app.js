@@ -980,9 +980,16 @@
     $('lobby-note').textContent = T(Config.isOnlineEnabled() ? 'lobby.noteEnabled' : 'lobby.noteDisabled');
   }
 
+  /* 暱稱：沿用上次的；從沒設定過才產生一個可用名稱（玩家可再修改） */
+  function ensureNick() {
+    var n = Store.nick();
+    if (!n) { n = (T('lobby.nickPh') + (10 + Math.floor(Math.random() * 90))).slice(0, 12); Store.nick(n); }
+    return n;
+  }
+
   function enterLobby() {
     show('s-lobby');
-    $('lobby-nick').value = Store.nick();
+    $('lobby-nick').value = ensureNick();
     paintLobbyNote();
     if (!Config.isOnlineEnabled()) { setConn('offline', Config.error, Config.errorSpec); return; }
     connect().catch(connError);
@@ -1050,11 +1057,7 @@
     var invite = G.pendingInvite;
     if (!invite) return;
     var name = $('lobby-nick').value.trim().slice(0, 12);
-    if (!name) {
-      toast(T('lobby.needNick'));
-      $('lobby-nick').focus();
-      return;
-    }
+    if (!name) { name = ensureNick(); $('lobby-nick').value = name; }   // 留空不擋，改用可用名稱
     Store.nick(name);
     joinRoom(invite.code, invite.token);
   }
@@ -1277,6 +1280,10 @@
         });
       }
 
+      $('wait-fold').hidden = !(canLevel || canTheme);
+      var seated = (v.members || []).filter(function (m) { return m.role !== 'spectator'; });
+      $('ov-ready').textContent = T('wait.readyCount', { r: seated.filter(function (m) { return m.ready; }).length, n: seated.length });
+
       var TH = Themes.of(v.theme);
       var L = Rules.levelOf(v.level);
       $('ov-wait-note').innerHTML = T('wait.note', {
@@ -1458,7 +1465,7 @@
     syncSettingsUI();
     setPane('sum');
     setConn('idle');
-    $('lobby-nick').value = Store.nick();
+    $('lobby-nick').value = ensureNick();
 
     /* 第一次真的碰到畫面才解鎖音訊（瀏覽器規定要有使用者手勢） */
     var once = function () {

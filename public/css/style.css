@@ -502,6 +502,20 @@ body.kids-board .tile:not(.mahjong) .tile-art{transform:translateY(-20%) scale(.
 .ov-pick{display:flex;gap:6px;flex-wrap:wrap}
 .ov-pick .pickcard{flex:1 1 110px}
 .seatlist{display:flex;flex-direction:column;gap:6px}
+#ov-wait .ovcard{display:flex;flex-direction:column;overflow:hidden}
+#ov-wait .ovcard h3{flex:none;margin-bottom:8px}
+.ov-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+.ov-fold{margin-top:10px;border-top:2.5px dashed var(--line);padding-top:6px}
+.ov-fold>summary{cursor:pointer;font-weight:800;font-size:.9rem;padding:6px 2px;list-style:none;min-height:36px;display:flex;align-items:center;gap:6px}
+.ov-fold>summary::-webkit-details-marker{display:none}
+.ov-fold>summary::after{content:'▾';margin-left:auto;transition:transform .15s}
+.ov-fold[open]>summary::after{transform:rotate(180deg)}
+.ov-fold .ov-block:first-of-type{border-top:0;margin-top:0}
+.ov-ready{flex:none;margin:8px 0 0;text-align:center;font-weight:800;font-size:.9rem}
+#ov-wait .ovbtns{flex:none;margin-top:8px}
+#ov-wait .ovbtns .btn3d{flex:1 1 96px}
+@media (max-width:520px){#ov-wait.overlay{padding-left:56px}}
+@media (max-height:460px){#ov-wait .ovcard{padding:8px 12px}#ov-wait .ovcard h3{font-size:1rem;margin-bottom:4px}#ov-wait .ovbtns{flex-wrap:nowrap;gap:6px}#ov-wait .ovbtns .btn3d{flex:1 1 0;padding:6px 4px;font-size:.8rem;min-width:0}.ov-ready{margin-top:4px}}
 .seatrow{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:14px;
   background:#fff;padding:7px 10px;font-size:.9rem;border-left-width:8px;border-left-color:var(--who,var(--grape-d))}
 .seatrow .nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
